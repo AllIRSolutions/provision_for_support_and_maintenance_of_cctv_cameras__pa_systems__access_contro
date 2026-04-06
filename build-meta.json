@@ -1,0 +1,260 @@
+{
+  "buildId": "build-et-151774-mnmsm78jg73r",
+  "tenderId": "et-151774",
+  "tenderRef": "E2690DXNCOU",
+  "name": "Provision_for_Support_and_Maintenance_of_CCTV_Cameras__PA_Systems__Access_Contro",
+  "architecture": {
+    "name": "sa-security-infrastructure-management-system",
+    "description": "Comprehensive security infrastructure management system for South African government facilities supporting CCTV, PA systems, access control, visitor management, and physical security infrastructure with 36-month service contract capabilities",
+    "stack": {
+      "backend": "Node.js/Express with TypeScript",
+      "frontend": "React + TailwindCSS + Shadcn/ui",
+      "database": "PostgreSQL with Redis for caching",
+      "ai": "Claude API integration for intelligent monitoring and maintenance assistant",
+      "realtime": "Socket.io for live monitoring",
+      "authentication": "JWT with multi-factor authentication",
+      "infrastructure": "Docker containerization with Nginx reverse proxy"
+    },
+    "modules": [
+      {
+        "name": "cctv-management",
+        "purpose": "Monitor, configure, and maintain CCTV camera systems with live feeds and recording management",
+        "files": [
+          "src/modules/cctv/controller.js",
+          "src/modules/cctv/service.js",
+          "src/modules/cctv/models.js"
+        ]
+      },
+      {
+        "name": "pa-system-control",
+        "purpose": "Manage public address systems, audio zones, emergency broadcasts, and sound quality monitoring",
+        "files": [
+          "src/modules/pa/controller.js",
+          "src/modules/pa/service.js",
+          "src/modules/pa/models.js"
+        ]
+      },
+      {
+        "name": "access-control",
+        "purpose": "Handle door access permissions, card readers, biometric systems, and entry/exit logging",
+        "files": [
+          "src/modules/access/controller.js",
+          "src/modules/access/service.js",
+          "src/modules/access/models.js"
+        ]
+      },
+      {
+        "name": "visitor-management",
+        "purpose": "Register visitors, issue temporary access credentials, track visitor movements, and maintain visitor logs",
+        "files": [
+          "src/modules/visitors/controller.js",
+          "src/modules/visitors/service.js",
+          "src/modules/visitors/models.js"
+        ]
+      },
+      {
+        "name": "maintenance-scheduling",
+        "purpose": "Schedule preventive maintenance, track service requests, manage technician assignments, and contract compliance",
+        "files": [
+          "src/modules/maintenance/controller.js",
+          "src/modules/maintenance/service.js",
+          "src/modules/maintenance/models.js"
+        ]
+      },
+      {
+        "name": "incident-management",
+        "purpose": "Log security incidents, generate reports, track resolution status, and maintain audit trails",
+        "files": [
+          "src/modules/incidents/controller.js",
+          "src/modules/incidents/service.js",
+          "src/modules/incidents/models.js"
+        ]
+      },
+      {
+        "name": "asset-inventory",
+        "purpose": "Track all security hardware assets, warranty information, replacement schedules, and lifecycle management",
+        "files": [
+          "src/modules/assets/controller.js",
+          "src/modules/assets/service.js",
+          "src/modules/assets/models.js"
+        ]
+      },
+      {
+        "name": "reporting-analytics",
+        "purpose": "Generate compliance reports, performance metrics, cost analysis, and predictive maintenance insights",
+        "files": [
+          "src/modules/reports/controller.js",
+          "src/modules/reports/service.js",
+          "src/modules/reports/models.js"
+        ]
+      },
+      {
+        "name": "contract-management",
+        "purpose": "Manage 36-month service contracts, SLA tracking, billing, and vendor performance monitoring",
+        "files": [
+          "src/modules/contracts/controller.js",
+          "src/modules/contracts/service.js",
+          "src/modules/contracts/models.js"
+        ]
+      },
+      {
+        "name": "user-management",
+        "purpose": "Handle authentication, role-based permissions, security clearance levels, and audit logging",
+        "files": [
+          "src/modules/users/controller.js",
+          "src/modules/users/service.js",
+          "src/modules/users/models.js"
+        ]
+      }
+    ],
+    "apiEndpoints": [
+      {
+        "method": "GET",
+        "path": "/api/cctv/cameras",
+        "description": "Get all CCTV cameras with status and configuration"
+      },
+      {
+        "method": "POST",
+        "path": "/api/cctv/cameras/:id/configure",
+        "description": "Update camera settings and recording parameters"
+      },
+      {
+        "method": "GET",
+        "path": "/api/pa/zones",
+        "description": "Get all PA system zones and audio equipment status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/pa/broadcast",
+        "description": "Initiate emergency or scheduled broadcasts"
+      },
+      {
+        "method": "GET",
+        "path": "/api/access/doors",
+        "description": "Get door status and access control points"
+      },
+      {
+        "method": "POST",
+        "path": "/api/access/permissions",
+        "description": "Grant or revoke access permissions"
+      },
+      {
+        "method": "GET",
+        "path": "/api/visitors/active",
+        "description": "Get current active visitors and their locations"
+      },
+      {
+        "method": "POST",
+        "path": "/api/visitors/register",
+        "description": "Register new visitor with temporary access"
+      },
+      {
+        "method": "GET",
+        "path": "/api/maintenance/schedule",
+        "description": "Get preventive maintenance schedule and upcoming tasks"
+      },
+      {
+        "method": "POST",
+        "path": "/api/maintenance/request",
+        "description": "Submit new maintenance or repair request"
+      },
+      {
+        "method": "GET",
+        "path": "/api/incidents",
+        "description": "Get security incidents with filtering and pagination"
+      },
+      {
+        "method": "POST",
+        "path": "/api/incidents",
+        "description": "Log new security incident"
+      },
+      {
+        "method": "GET",
+        "path": "/api/assets",
+        "description": "Get asset inventory with warranty and maintenance status"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/assets/:id",
+        "description": "Update asset information and status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/reports/compliance",
+        "description": "Generate compliance and performance reports"
+      },
+      {
+        "method": "GET",
+        "path": "/api/contracts/:id/sla",
+        "description": "Get SLA compliance metrics for service contracts"
+      }
+    ],
+    "features": [
+      "Real-time CCTV monitoring dashboard with multi-camera views",
+      "Centralized PA system control with emergency broadcast capabilities",
+      "Biometric and card-based access control integration",
+      "Visitor registration with photo capture and badge printing",
+      "Predictive maintenance scheduling with AI recommendations",
+      "Automated incident detection and alert system",
+      "Comprehensive asset lifecycle management",
+      "Government compliance reporting and audit trails",
+      "Multi-site security infrastructure management",
+      "Mobile app for security personnel and technicians",
+      "Integration with government ID verification systems",
+      "Emergency response coordination tools",
+      "Performance analytics and cost optimization",
+      "24/7 monitoring with escalation procedures",
+      "Backup and redundancy management",
+      "Security clearance level management",
+      "Vendor performance tracking and contract compliance"
+    ],
+    "aiChatbot": {
+      "purpose": "Intelligent security infrastructure assistant for maintenance guidance, troubleshooting, and operational support",
+      "capabilities": [
+        "Technical troubleshooting for CCTV, PA, and access control systems",
+        "Maintenance procedure guidance and step-by-step instructions",
+        "Incident analysis and recommended response actions",
+        "Predictive maintenance recommendations based on equipment data",
+        "Compliance checking against South African security regulations",
+        "Equipment specification lookup and compatibility checking",
+        "Cost optimization suggestions for service contracts",
+        "Emergency response protocol guidance",
+        "Training assistance for new personnel",
+        "Integration support for new security equipment",
+        "Performance optimization recommendations",
+        "Security best practices and policy guidance"
+      ]
+    },
+    "security": {
+      "encryption": "AES-256 for data at rest, TLS 1.3 for data in transit",
+      "authentication": "Multi-factor authentication with government ID integration",
+      "authorization": "Role-based access control with security clearance levels",
+      "logging": "Comprehensive audit trails for all system activities",
+      "compliance": "POPI Act compliance and government security standards"
+    },
+    "deployment": {
+      "environment": "On-premises government data centers",
+      "containerization": "Docker with Kubernetes orchestration",
+      "monitoring": "Prometheus + Grafana for system monitoring",
+      "backup": "Automated daily backups with off-site replication",
+      "scalability": "Horizontal scaling to support multiple government facilities"
+    }
+  },
+  "files": [
+    "package.json",
+    "src/server.js",
+    "public/index.html",
+    "src/chatbot.js",
+    "src/database.js"
+  ],
+  "similarProjects": [
+    "Sfedfcv/redesigned-pancake",
+    "Rastaman4e/-1",
+    "AkashYadav07/Get-Unbeatable-Performance-with-Thai-VPS-powered-by-Onlive-Server",
+    "kavindu-kodikara/GlobeMed",
+    "jack0kk/Online-Ticket-Reservation-System-"
+  ],
+  "builtAt": "2026-04-06T06:14:09.279Z",
+  "status": "complete",
+  "buildDir": "/home/kabelo/tender-engine/data/builds/build-et-151774-mnmsm78jg73r"
+}

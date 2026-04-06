@@ -1,0 +1,17 @@
+{
+  "name": "sa-security-infrastructure-management-system",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Comprehensive security infrastructure management system for South African government facilities supporting CCTV, PA systems, access control, visitor management, and physical security infrastructure with 36-month service contract capabilities",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "better-sqlite3": "^9.4.0"
+  }
+}
