@@ -1,0 +1,232 @@
+{
+  "buildId": "build-et-151774-mnpnjre0vobh",
+  "tenderId": "et-151774",
+  "tenderRef": "E2690DXNCOU",
+  "name": "Provision_for_Support_and_Maintenance_of_CCTV_Cameras__PA_Systems__Access_Contro",
+  "architecture": {
+    "name": "sa-gov-security-management-system",
+    "description": "Comprehensive security infrastructure support and maintenance platform for South African government facilities, managing CCTV cameras, PA systems, access control software, visitor management, and physical security infrastructure with AI-powered monitoring and maintenance scheduling",
+    "stack": {
+      "backend": "Node.js/Express",
+      "frontend": "React + TailwindCSS",
+      "database": "PostgreSQL",
+      "ai": "Claude API integration for predictive maintenance and security analysis"
+    },
+    "modules": [
+      {
+        "name": "cctv-management",
+        "purpose": "Monitor and maintain CCTV camera systems with real-time status tracking, recording management, and fault detection",
+        "files": [
+          "src/modules/cctv/camera-controller.js",
+          "src/modules/cctv/recording-manager.js",
+          "src/modules/cctv/fault-detection.js",
+          "src/components/cctv/CameraDashboard.jsx"
+        ]
+      },
+      {
+        "name": "pa-system-management",
+        "purpose": "Manage public address systems, audio quality monitoring, and zone-based announcements",
+        "files": [
+          "src/modules/pa/audio-controller.js",
+          "src/modules/pa/zone-manager.js",
+          "src/modules/pa/quality-monitor.js",
+          "src/components/pa/PASystemControl.jsx"
+        ]
+      },
+      {
+        "name": "access-control",
+        "purpose": "Manage access control software configuration, user permissions, door/gate controls, and security protocols",
+        "files": [
+          "src/modules/access/door-controller.js",
+          "src/modules/access/permission-manager.js",
+          "src/modules/access/card-reader-integration.js",
+          "src/components/access/AccessControlPanel.jsx"
+        ]
+      },
+      {
+        "name": "visitor-management",
+        "purpose": "Handle visitor registration, badge printing, escort assignments, and visitor tracking throughout facilities",
+        "files": [
+          "src/modules/visitor/registration.js",
+          "src/modules/visitor/badge-printer.js",
+          "src/modules/visitor/tracking-system.js",
+          "src/components/visitor/VisitorDashboard.jsx"
+        ]
+      },
+      {
+        "name": "maintenance-scheduler",
+        "purpose": "AI-powered predictive maintenance scheduling with work order management and technician dispatch",
+        "files": [
+          "src/modules/maintenance/scheduler.js",
+          "src/modules/maintenance/work-order.js",
+          "src/modules/maintenance/technician-dispatch.js",
+          "src/components/maintenance/MaintenanceCalendar.jsx"
+        ]
+      },
+      {
+        "name": "physical-security",
+        "purpose": "Monitor physical infrastructure including sensors, alarms, perimeter security, and environmental controls",
+        "files": [
+          "src/modules/physical/sensor-monitor.js",
+          "src/modules/physical/alarm-system.js",
+          "src/modules/physical/perimeter-security.js",
+          "src/components/physical/SecurityOverview.jsx"
+        ]
+      },
+      {
+        "name": "reporting-analytics",
+        "purpose": "Generate compliance reports, security analytics, and performance metrics for government oversight",
+        "files": [
+          "src/modules/reporting/compliance-reports.js",
+          "src/modules/reporting/analytics-engine.js",
+          "src/modules/reporting/performance-metrics.js",
+          "src/components/reporting/ReportsDashboard.jsx"
+        ]
+      },
+      {
+        "name": "user-management",
+        "purpose": "Manage system users, roles, permissions, and authentication for government personnel",
+        "files": [
+          "src/modules/auth/user-controller.js",
+          "src/modules/auth/role-manager.js",
+          "src/modules/auth/permission-handler.js",
+          "src/components/auth/UserManagement.jsx"
+        ]
+      }
+    ],
+    "apiEndpoints": [
+      {
+        "method": "GET",
+        "path": "/api/cctv/cameras",
+        "description": "Retrieve all CCTV camera statuses and configurations"
+      },
+      {
+        "method": "POST",
+        "path": "/api/cctv/cameras/:id/configure",
+        "description": "Update camera configuration settings"
+      },
+      {
+        "method": "GET",
+        "path": "/api/pa/zones",
+        "description": "Get PA system zones and audio status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/pa/announcement",
+        "description": "Broadcast announcement to specified zones"
+      },
+      {
+        "method": "GET",
+        "path": "/api/access/doors",
+        "description": "Retrieve door access status and permissions"
+      },
+      {
+        "method": "POST",
+        "path": "/api/access/permissions",
+        "description": "Update user access permissions"
+      },
+      {
+        "method": "GET",
+        "path": "/api/visitors",
+        "description": "Get visitor records and current status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/visitors/register",
+        "description": "Register new visitor and generate badge"
+      },
+      {
+        "method": "GET",
+        "path": "/api/maintenance/schedule",
+        "description": "Retrieve maintenance schedule and work orders"
+      },
+      {
+        "method": "POST",
+        "path": "/api/maintenance/work-order",
+        "description": "Create new maintenance work order"
+      },
+      {
+        "method": "GET",
+        "path": "/api/security/alerts",
+        "description": "Get active security alerts and incidents"
+      },
+      {
+        "method": "POST",
+        "path": "/api/security/incident",
+        "description": "Report security incident"
+      },
+      {
+        "method": "GET",
+        "path": "/api/reports/compliance",
+        "description": "Generate compliance reports for government oversight"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users",
+        "description": "Retrieve system users and their roles"
+      },
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "description": "Authenticate government personnel"
+      },
+      {
+        "method": "GET",
+        "path": "/api/ai/maintenance-prediction",
+        "description": "Get AI-powered maintenance predictions"
+      }
+    ],
+    "features": [
+      "Real-time CCTV monitoring and fault detection",
+      "PA system zone management and announcement broadcasting",
+      "Access control configuration and permission management",
+      "Visitor registration with badge printing and tracking",
+      "AI-powered predictive maintenance scheduling",
+      "Physical security infrastructure monitoring",
+      "Compliance reporting for government oversight",
+      "Role-based user management for government personnel",
+      "24/7 system health monitoring",
+      "Work order management and technician dispatch",
+      "Security incident reporting and response",
+      "Performance analytics and KPI tracking",
+      "Mobile app for field technicians",
+      "Emergency response protocols",
+      "Asset lifecycle management",
+      "Vendor management and SLA tracking"
+    ],
+    "aiChatbot": {
+      "purpose": "AI Security Operations Assistant for government personnel to get instant support, troubleshooting guidance, and system insights",
+      "capabilities": [
+        "Troubleshoot CCTV camera issues and provide step-by-step repair guidance",
+        "Diagnose PA system problems and recommend solutions",
+        "Analyze access control logs for security anomalies",
+        "Predict equipment failure and suggest preventive maintenance",
+        "Generate compliance reports and answer regulatory questions",
+        "Provide emergency response procedures and protocols",
+        "Assist with visitor management policies and procedures",
+        "Guide users through system configuration changes",
+        "Analyze security incident patterns and trends",
+        "Recommend optimization strategies for security infrastructure",
+        "Provide training guidance for new system features",
+        "Answer questions about government security standards and best practices"
+      ]
+    }
+  },
+  "files": [
+    "package.json",
+    "src/server.js",
+    "public/index.html",
+    "src/chatbot.js",
+    "src/database.js"
+  ],
+  "similarProjects": [
+    "Rastaman4e/-1",
+    "mdxedia/Awsome-Cash",
+    "AkashYadav07/Get-Unbeatable-Performance-with-Thai-VPS-powered-by-Onlive-Server",
+    "jack0kk/Online-Ticket-Reservation-System-",
+    "PionFZE/Smart-Access-Control-System"
+  ],
+  "builtAt": "2026-04-08T06:15:25.091Z",
+  "status": "complete",
+  "buildDir": "/home/kabelo/tender-engine/data/builds/build-et-151774-mnpnjre0vobh"
+}

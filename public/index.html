@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Government Security Management System</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sa-green': '#009639',
+                        'sa-gold': '#FFB81C',
+                        'sa-red': '#DE3831',
+                        'sa-blue': '#002395',
+                        'sa-black': '#000000',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Mock data for demonstration
+        const mockData = {
+            cctvCameras: 156,
+            onlineCameras: 142,
+            paSystems: 34,
+            activeSystems: 32,
+            accessPoints: 89,
+            visitors: 247,
+            incidents: 3,
+            workOrders: 12,
+            alerts: [
+                { id: 1, type: 'warning', message: 'CCTV Camera offline in Building A, Floor 2', time: '2 min ago' },
+                { id: 2, type: 'info', message: 'Scheduled maintenance for PA system in Zone 3', time: '15 min ago' },
+                { id: 3, type: 'success', message: 'Access control system updated successfully', time: '1 hour ago' }
+            ]
+        };
+
+        // Main Dashboard Component
+        function Dashboard() {
+            const [activeTab, setActiveTab] = useState('overview');
+            const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+            const [chatbotOpen, setChatbotOpen] = useState(false);
+
+            return (
+                <div className="flex h-screen bg-gray-100">
+                    {/* Sidebar */}
+                    <div className={`${isSidebarOpen ? 'w-64' : 'w-16'} bg-white shadow-lg transition-all duration-300 flex flex-col`}>
+                        <div className="p-4 border-b border-gray-200">
+                            <div className="flex items-center space-x-2">
+                                <div className="w-8 h-8 bg-sa-green rounded-full flex items-center justify-center">
+                                    <i className="fas fa-shield-alt text-white text-sm"></i>
+                                </div>
+                                {isSidebarOpen && (
+                                    <div>
+                                        <h1 className="text-sm font-bold text-gray-800">SA Gov Security</h1>
+                                        <p className="text-xs text-gray-500">Management System</p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                        
+                        <nav className="flex-1 p-4">
+                            <div className="space-y-2">
+                                {[
+                                    { id: 'overview', icon: 'fas fa-tachometer-alt', label: 'Overview' },
+                                    { id: 'cctv', icon: 'fas fa-video', label: 'CCTV Monitoring' },
+                                    { id: 'pa', icon: 'fas fa-volume-up', label: 'PA Systems' },
+                                    { id: 'access', icon: 'fas fa-key', label: 'Access Control' },
+                                    { id: 'visitors', icon: 'fas fa-users', label: 'Visitor Management' },
+                                    { id: 'maintenance', icon: 'fas fa-wrench', label: 'Maintenance' },
+                                    { id: 'incidents', icon: 'fas fa-exclamation-triangle', label: 'Incidents' },
+                                    { id: 'reports', icon: 'fas fa-chart-bar', label: 'Reports' }
+                                ].map(item => (
+                                    <button
+                                        key={item.id}
+                                        onClick={() => setActiveTab(item.id)}
+                                        className={`w-full flex items-center space-x-3 p-3 rounded-lg transition-colors ${
+                                            activeTab === item.id 
+                                                ? 'bg-sa-green text-white' 
+                                                : 'text-gray-600 hover:bg-gray-100'
+                                        }`}
+                                    >
+                                        <i className={item.icon}></i>
+                                        {isSidebarOpen && <span className="text-sm">{item.label}</span>}
+                                    </button>
+                                ))}
+                            </div>
+                        </nav>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="flex-1 flex flex-col overflow-hidden">
+                        {/* Header */}
+                        <header className="bg-white shadow-sm border-b border-gray-200 p-4">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-4">
+                                    <button 
+                                        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                                        className="text-gray-500 hover:text-gray-700"
+                                    >
+                                        <i className="fas fa-bars"></i>
+                                    </button>
+                                    <h2 className="text-xl font-semibold text-gray-800 capitalize">
+                                        {activeTab.replace(/([A-Z])/g, ' $1').trim()}
+                                    </h2>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                    <div className="relative">
+                                        <i className="fas fa-bell text-gray-500 text-lg"></i>
+                                        <span className="absolute -top-2 -right-2 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                                    </div>
+                                    <div className="w-8 h-8 bg-sa-blue rounded-full flex items-center justify-center">
+                                        <i className="fas fa-user text-white text-sm"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+
+                        {/* Main Content Area */}
+                        <main className="flex-1 overflow-auto p-6">
+                            {activeTab === 'overview' && <OverviewContent />}
+                            {activeTab === 'cctv' && <CCTVContent />}
+                            {activeTab === 'pa' && <PAContent />}
+                            {activeTab === 'access' && <AccessContent />}
+                            {activeTab === 'visitors' && <VisitorContent />}
+                            {activeTab === 'maintenance' && <MaintenanceContent />}
+                            {activeTab === 'incidents' && <IncidentContent />}
+                            {activeTab === 'reports' && <ReportsContent />}
+                        </main>
+                    </div>
+
+                    {/* AI Chatbot Widget */}
+                    <div className="fixed bottom-4 right-4 z-50">
+                        {chatbotOpen && (
+                            <div className="bg-white rounded-lg shadow-xl w-80 h-96 mb-4 border border-gray-200">
+                                <div className="bg-sa-green text-white p-4 rounded-t-lg flex items-center justify-between">
+                                    <h3 className="font-semibold">Security AI Assistant</h3>
+                                    <button onClick={() => setChatbotOpen(false)}>
+                                        <i className="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div className="p-4 h-64 overflow-y-auto">
+                                    <div className="space-y-3">
+                                        <div className="bg-gray-100 p-3 rounded-lg">
+                                            <p className="text-sm">Hello! I'm your Security AI Assistant. I can help you with:</p>
+                                            <ul className="text-xs mt-2 space-y-1">
+                                                <li>• System status inquiries</li>
+                                                <li>• Maintenance scheduling</li>
+                                                <li>• Security alerts analysis</li>
+                                                <li>• Compliance reporting</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="p-4 border-t border-gray-200">
+                                    <div className="flex space-x-2">
+                                        <input 
+                                            type="text" 
+                                            placeholder="Type your message..."
+                                            className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                        />
+                                        <button className="bg-sa-green text-white px-4 py-2 rounded-lg">
+                                            <i className="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                        <button 
+                            onClick={() => setChatbotOpen(!chatbotOpen)}
+                            className="bg-sa-green text-white w-14 h-14 rounded-full shadow-lg hover:bg-green-700 transition-colors flex items-center justify-center"
+                        >
+                            <i className="fas fa-robot text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        // Overview Content Component
+        function OverviewContent() {
+            return (
+                <div className="space-y-6">
+                    {/* Stats Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <StatCard 
+                            title="CCTV Cameras"
+                            value={`${mockData.onlineCameras}/${mockData.cctvCameras}`}
+                            icon="fas fa-video"
+                            color="bg-blue-500"
+                            trend="+2.5%"
+                        />
+                        <StatCard 
+                            title="PA Systems"
+                            value={`${mockData.activeSystems}/${mockData.paSystems}`}
+                            icon="fas fa-volume-up"
+                            color="bg-green-500"
+                            trend="+1.2%"
+                        />
+                        <StatCard 
+                            title="Today's Visitors"
+                            value={mockData.visitors}
+                            icon="fas fa-users"
+                            color="bg-yellow-500"
+                            trend="+15%"
+                        />
+                        <StatCard 
+                            title="Active Incidents"
+                            value={mockData.incidents}
+                            icon="fas fa-exclamation-triangle"
+                            color="bg-red-500"
+                            trend="-20%"
+                        />
+                    </div>
+
+                    {/* Charts and Alerts Row */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        {/* System Health Chart */}
+                        <div className="bg-white p-6 rounded-lg shadow">
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">System Health Overview</h3>
+                            <div className="space-y-4">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-600">CCTV Systems</span>
+                                    <div className="flex items-center space-x-2">
+                                        <div className="w-24 bg-gray-200 rounded-full h-2">
+                                            <div className="bg-green-500 h-2 rounded-full" style={{width: '91%'}}></div>
+                                        </div>
+                                        <span className="text-sm text-gray-800">91%</span>
+                                    </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-600">PA Systems</span>
+                                    <div className="flex items-center space-x-2">
+                                        <div className="w-24 bg-gray-200 rounded-full h-2">
+                                            <div className="bg-green-500 h-2 rounded-full" style={{width: '94%'}}></div>
+                                        </div>
+                                        <span className="text-sm text-gray-800">94%</span>
+                                    </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-600">Access Control</span>
+                                    <div className="flex items-center space-x-2">
+                                        <div className="w-24 bg-gray-200 rounded-full h-2">
+                                            <div className="bg-yellow-500 h-2 rounded-full" style={{width: '87%'}}></div>
+                                        </div>
+                                        <span className="text-sm text-gray-800">87%</span>
+                                    </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-600">Network Infrastructure</span>
+                                    <div className="flex items-center space-x-2">
+                                        <div className="w-24 bg-gray-200 rounded-full h-2">
+                                            <div className="bg-green-500 h-2 rounded-full" style={{width: '96%'}}></div>
+                                        </div>
+                                        <span className="text-sm text-gray-800">96%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Recent Alerts */}
+                        <div className="bg-white p-6 rounded-lg shadow">
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Recent Alerts</h3>
+                            <div className="space-y-3">
+                                {mockData.alerts.map(alert => (
+                                    <div key={alert.id} className="flex items-start space-x-3 p-3 rounded-lg bg-gray-50">
+                                        <div className={`w-2 h-2 rounded-full mt-2 ${
+                                            alert.type === 'warning' ? 'bg-yellow-500' :
+                                            alert.type === 'info' ? 'bg-blue-500' : 'bg-green-500'
+                                        }`}></div>
+                                        <div className="flex-1">
+                                            <p className="text-sm text-gray-800">{alert.message}</p>
+                                            <p className="text-xs text-gray-500">{alert.time}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Quick Actions */}
